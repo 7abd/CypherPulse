@@ -21,6 +21,20 @@ function App() {
   const [isConnected, setIsConnected] = useState<boolean>(false);
   const [threats, setThreats] = useState<Threat[]>([]);
 
+
+  useEffect(() => {
+  const fetchThreats = async () => {
+    const response = await fetch(
+      'http://localhost:3001/api/threats'
+    );
+
+    const result = await response.json();
+
+    setThreats(result.data);
+  };
+
+  fetchThreats();
+}, []);
   useEffect(() => {
     const socket = getSocket();
 
@@ -37,7 +51,7 @@ function App() {
 
     socket.on('new-threat', (data: Threat) => {
       console.log('New Threat Received:', data);
-      setThreats((prev) => [data, ...prev].slice(0, 10));
+      setThreats((prev) => [data, ...prev].slice(0, 20));
     });
 
     return () => {

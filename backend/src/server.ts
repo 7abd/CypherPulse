@@ -17,9 +17,13 @@ import './config/firebase';
 
 const app = express();
 const server = http.createServer(app);
+
+app.use(cors());
+
+app.use(express.json());
 const io: SocketIOServer = new SocketIOServer(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://10.154.118.76:3002"],
+    origin: ["http://localhost:3000", "http://10.154.118.76:3001"],
     methods: ["GET", "POST"]
   }
 });
@@ -32,6 +36,10 @@ baseSocketHandler(io);
 
 import firestoreTestRoutes from './routes/firestoreTest';
 app.use('/api', firestoreTestRoutes);
+
+import threatRoutes from './routes/threats';
+
+app.use('/api/threats', threatRoutes);
 
 app.get('/', (_req, res) => {
   res.json({ name: 'CypherPulse API', status: 'running' });
